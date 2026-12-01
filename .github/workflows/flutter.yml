@@ -1,0 +1,78 @@
+# Builds the Many Hands Flutter app. Run it from the repo's Actions tab ("Flutter apps" > Run workflow).
+# Android: a downloadable .apk, published on a GitHub Release (that page is your download link).
+# iOS: an unsigned build as proof it compiles. A real installable iPhone app needs an Apple Developer
+# account; see flutter_app/README.md ("iOS").
+name: Flutter apps
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    working-directory: flutter_app
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Create the Android and iOS project files
+        run: |
+          flutter create --platforms=android,ios --org com.manyhands --project-name many_hands .
+          rm -f test/widget_test.dart
+          python3 tool/patch_platforms.py
+      - run: flutter pub get
+      - name: Analyze (errors fail the build)
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - name: Test
+        run: flutter test
+      - name: Build the Android app
+        run: flutter build apk --release
+      - name: Name the file
+        run: cp build/app/outputs/flutter-apk/app-release.apk ManyHands.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ManyHands-android
+          path: flutter_app/ManyHands.apk
+      - name: Publish a GitHub Release with the download
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-${{ github.run_number }}
+          name: Many Hands for Android (build ${{ github.run_number }})
+          body: |
+            Download **ManyHands.apk** below on your Android phone, open it, and allow "install unknown apps" when asked.
+          files: flutter_app/ManyHands.apk
+
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Create the Android and iOS project files
+        run: |
+          flutter create --platforms=android,ios --org com.manyhands --project-name many_hands .
+          rm -f test/widget_test.dart
+          python3 tool/patch_platforms.py
+      - run: flutter pub get
+      - name: Build the iOS app (unsigned)
+        run: flutter build ios --release --no-codesign
+      - name: Zip it
+        run: cd build/ios/iphoneos && zip -qr ../../../ManyHands-ios-unsigned.zip Runner.app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ManyHands-ios-unsigned
+          path: flutter_app/ManyHands-ios-unsigned.zip

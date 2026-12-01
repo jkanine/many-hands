@@ -53,9 +53,12 @@ async function overLimit(kv, uid) {
 
 export default {
   async fetch(request, env) {
-    const origin = allowedOrigin(request.headers.get('Origin'), env.ALLOWED_ORIGINS);
+    // Browsers always send an Origin, and it must be on the allow-list. A phone app sends none: that is
+    // allowed because every request still needs a valid Firebase sign-in token for this project.
+    const rawOrigin = request.headers.get('Origin');
+    const origin = rawOrigin ? allowedOrigin(rawOrigin, env.ALLOWED_ORIGINS) : 'native-app';
     if (!origin) return new Response('Forbidden', { status: 403 });
-    const cors = corsHeaders(origin);
+    const cors = rawOrigin ? corsHeaders(origin) : {};
 
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
     if (request.method !== 'POST') return json(405, { error: 'Method not allowed' }, cors);
