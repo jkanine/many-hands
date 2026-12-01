@@ -53,26 +53,3 @@ jobs:
           body: |
             Download **ManyHands.apk** below on your Android phone, open it, and allow "install unknown apps" when asked.
           files: flutter_app/ManyHands.apk
-
-  ios:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          cache: true
-      - name: Create the Android and iOS project files
-        run: |
-          flutter create --platforms=android,ios --org com.manyhands --project-name many_hands .
-          rm -f test/widget_test.dart
-          python3 tool/patch_platforms.py
-      - run: flutter pub get
-      - name: Build the iOS app (unsigned)
-        run: flutter build ios --release --no-codesign
-      - name: Zip it
-        run: cd build/ios/iphoneos && zip -qr ../../../ManyHands-ios-unsigned.zip Runner.app
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ManyHands-ios-unsigned
-          path: flutter_app/ManyHands-ios-unsigned.zip
