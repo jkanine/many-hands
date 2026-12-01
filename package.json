@@ -7,10 +7,14 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test tests/health.test.js tests/dates.test.js tests/filter.test.js tests/phone.test.js tests/forms.test.js tests/chat-contract.test.js",
+    "test": "node --test tests/health.test.js tests/dates.test.js tests/filter.test.js tests/phone.test.js tests/forms.test.js tests/chat-contract.test.js tests/search.test.js",
     "test:rules": "firebase emulators:exec --only firestore --project demo-many-hands \"node --test tests/firestore.rules.test.js\"",
     "emulators": "firebase emulators:start --only auth,firestore --project demo-many-hands",
-    "dev:emulator": "vite --mode emulator"
+    "dev:emulator": "vite --mode emulator",
+    "seed": "node scripts/seed-emulator.mjs",
+    "seed:check": "node scripts/check-seed-data.mjs",
+    "seed:live": "node scripts/seed-live.mjs",
+    "unseed:live": "node scripts/unseed-live.mjs"
   },
   "dependencies": {
     "firebase": "^13.2.0",

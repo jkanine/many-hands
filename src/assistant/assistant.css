@@ -107,3 +107,25 @@
   .chat-fab { right: var(--space-7); bottom: var(--space-7); }
   .assistant { min-height: calc(100dvh - var(--topbar-h)); }
 }
+
+/* ---- Search box: bar at the top, results below ---- */
+.search-bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--gutter); background: var(--chrome); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--separator); }
+.search-input { height: var(--tap); }
+.search-note { padding: var(--space-2) var(--gutter) 0; }
+.mic { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: var(--tap); height: var(--tap); padding: 0; border: 0; border-radius: var(--radius-pill); background: var(--fill); color: var(--ink); transition: transform var(--dur-ui) var(--ease), background var(--dur-ui) var(--ease); }
+.mic:hover:not(:disabled) { background: var(--todo-bg); }
+.mic-on { background: var(--danger); color: var(--on-danger); animation: mic-pulse 1.4s var(--ease) infinite; }
+@keyframes mic-pulse { 0%, 100% { box-shadow: 0 0 0 0 transparent; } 50% { box-shadow: 0 0 0 6px var(--accent-ring); } }
+@media (prefers-reduced-motion: reduce) { .mic-on { animation: none; } }
+.results { display: flex; flex-direction: column; gap: var(--space-4); }
+.results-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.results-title { display: flex; align-items: center; gap: var(--space-2); font-size: 16px; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+.results-note { font-size: 14px; color: var(--ink-2); }
+.result-section { display: flex; flex-direction: column; gap: var(--space-2); }
+.result-heading { font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2); }
+.result-list { display: flex; flex-direction: column; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.result-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: var(--tap); padding: var(--space-3) var(--space-4); border-radius: var(--radius-card-sm); background: var(--card-tint); color: var(--ink); text-decoration: none; }
+.result-row:hover { background: var(--hover-tint); }
+.result-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.result-title { font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
+.result-sub { font-size: 14px; color: var(--ink-2); overflow-wrap: anywhere; }
