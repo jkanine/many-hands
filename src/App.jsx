@@ -4,6 +4,7 @@ import { AuthProvider, useAuth } from './lib/auth.jsx';
 import { DataProvider } from './lib/data.jsx';
 import { ThemeProvider } from './lib/theme.jsx';
 import Layout from './components/Layout.jsx';
+import VoiceDictation from './components/VoiceDictation.jsx';
 import { Loading, Logo } from './components/ui.jsx';
 import AuthPage, { FinishProfile } from './pages/Auth.jsx';
 import Home from './pages/Home.jsx';
@@ -99,6 +100,7 @@ function SetupNeeded() {
 export default function App() {
   return (
     <ThemeProvider>
+      <VoiceDictation />
       {isConfigured ? (
         <AuthProvider>
           <Gate />

@@ -1,0 +1,39 @@
+/* The mic that appears on the focused text box. Colors and spacing come from src/theme.css. */
+.voice-mic {
+  position: absolute;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--fill);
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background var(--dur-ui) var(--ease), color var(--dur-ui) var(--ease);
+}
+.voice-mic svg { width: 18px; height: 18px; }
+.voice-mic:hover { background: var(--todo-bg); color: var(--ink); }
+.voice-mic:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.voice-mic[aria-pressed='true'] { background: var(--danger); color: var(--on-danger); animation: voice-pulse 1.4s var(--ease) infinite; }
+.voice-mic[data-error]::after {
+  content: attr(data-error);
+  position: absolute;
+  top: calc(100% + var(--space-1));
+  right: 0;
+  width: max-content;
+  max-width: min(260px, 70vw);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-size: 14px;
+  line-height: 1.35;
+  text-align: left;
+  pointer-events: none;
+}
+@keyframes voice-pulse { 0%, 100% { box-shadow: 0 0 0 0 transparent; } 50% { box-shadow: 0 0 0 6px var(--accent-ring); } }
+@media (prefers-reduced-motion: reduce) { .voice-mic[aria-pressed='true'] { animation: none; } }

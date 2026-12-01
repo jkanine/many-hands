@@ -136,6 +136,7 @@ export default function Search() {
                 ref={(el) => el?.setAttribute('autofocus', '')}
                 className="composer-input search-input"
                 type="search"
+                data-no-voice
                 enterKeyHint="search"
                 autoComplete="off"
                 placeholder={listening ? 'Listening…' : 'Search or ask, like “what needs a driver?”'}
